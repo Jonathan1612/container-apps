@@ -14,6 +14,7 @@ Documentación de las aplicaciones actualmente corriendo en el servidor **104.24
 | **plantillas-app** | https://plantillas.jacm.com.mx | https://api.plantillas.jacm.com.mx | ✅ Activo | [Jonathan1612/plantillas-app](https://github.com/Jonathan1612/plantillas-app) |
 | **jacm-time-record** | https://time.jacm.com.mx | https://time-api.jacm.com.mx | ✅ Activo | [Jonathan1612/jacm-time-record](https://github.com/Jonathan1612/jacm-time-record) |
 | **jacm-carpinteria** | https://carpinteria.jacm.com.mx | — | 🚧 Pendiente primer deploy | [Jonathan1612/jacm-carpinteria](https://github.com/Jonathan1612/jacm-carpinteria) |
+| **documentacion-lenguajes** | https://docs.jacm.com.mx | https://languages-api.jacm.com.mx | ✅ Deploy CI | [Jonathan1612/documentacion-lenguajes](https://github.com/Jonathan1612/documentacion-lenguajes) |
 
 ---
 
