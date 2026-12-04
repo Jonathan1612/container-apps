@@ -53,6 +53,11 @@ on:
         required: false
         type: boolean
         default: false
+      postgres_required:
+        description: 'Fallar si POSTGRES_PASSWORD no está configurado'
+        required: false
+        type: boolean
+        default: false
     secrets:
       DO_HOST:
         required: false
@@ -110,6 +115,12 @@ on:
         required: false
       SHOP_EMAIL:
         required: false
+      POSTGRES_USER:
+        required: false
+      POSTGRES_PASSWORD:
+        required: false
+      POSTGRES_DB:
+        required: false
 
 jobs:
   build-and-push:
@@ -121,7 +132,7 @@ jobs:
 
     steps:
       - name: Verify required secrets
-        if: inputs.jwt_required || inputs.mongo_required || inputs.auth_secret_required
+        if: inputs.jwt_required || inputs.mongo_required || inputs.auth_secret_required || inputs.postgres_required
         run: |
           if [ "${{ inputs.auth_secret_required }}" = "true" ] && [ -z "${{ secrets.AUTH_SECRET }}" ]; then
             echo "❌ AUTH_SECRET es obligatorio para esta app pero no está configurado en GitHub Secrets."
@@ -137,6 +148,10 @@ jobs:
           fi
           if [ "${{ inputs.mongo_required }}" = "true" ] && [ -z "${{ secrets.MONGO_APP_PASSWORD }}" ]; then
             echo "❌ MONGO_APP_PASSWORD es obligatorio pero no está configurado en GitHub Secrets."
+            exit 1
+          fi
+          if [ "${{ inputs.postgres_required }}" = "true" ] && [ -z "${{ secrets.POSTGRES_PASSWORD }}" ]; then
+            echo "❌ POSTGRES_PASSWORD es obligatorio pero no está configurado en GitHub Secrets."
             exit 1
           fi
 
@@ -157,6 +172,9 @@ jobs:
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
           SHOP_EMAIL: ${{ secrets.SHOP_EMAIL }}
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
           MONGO_ROOT_USERNAME: ${{ secrets.MONGO_ROOT_USERNAME }}
           MONGO_APP_USERNAME: ${{ secrets.MONGO_APP_USERNAME }}
           MONGO_ROOT_PASSWORD: ${{ secrets.MONGO_ROOT_PASSWORD }}
@@ -170,6 +188,11 @@ jobs:
           export JWT_SECRET="${JWT_SECRET:-build-placeholder-not-used}"
           export AUTH_SECRET="${AUTH_SECRET:-build-placeholder-not-used}"
           export SHOP_EMAIL="${SHOP_EMAIL:-taller@jacm-carpinteria.local}"
+          export POSTGRES_USER="${POSTGRES_USER:-jacm_lang}"
+          export POSTGRES_PASSWORD="${POSTGRES_PASSWORD:-build-placeholder-not-used}"
+          export POSTGRES_DB="${POSTGRES_DB:-jacm_languages}"
+          export FRONTEND_DOMAIN="${FRONTEND_DOMAIN:-build.example.com}"
+          export BACKEND_DOMAIN="${BACKEND_DOMAIN:-api.build.example.com}"
           docker compose build
           docker compose push
 
@@ -230,6 +253,10 @@ jobs:
             fi
             if [ "${{ inputs.mongo_required }}" = "true" ] && [ -z "${{ secrets.MONGO_APP_PASSWORD }}" ]; then
               echo "❌ MONGO_APP_PASSWORD es obligatorio pero no está configurado en GitHub Secrets."
+              exit 1
+            fi
+            if [ "${{ inputs.postgres_required }}" = "true" ] && [ -z "${{ secrets.POSTGRES_PASSWORD }}" ]; then
+              echo "❌ POSTGRES_PASSWORD es obligatorio pero no está configurado en GitHub Secrets."
               exit 1
             fi
 
@@ -302,6 +329,11 @@ jobs:
               [ -n "${{ secrets.MONGO_APP_USERNAME }}" ]  || echo "MONGO_APP_USERNAME=jacm_app"
               [ -n "${{ secrets.MONGO_ROOT_PASSWORD }}" ] && echo "MONGO_ROOT_PASSWORD=${{ secrets.MONGO_ROOT_PASSWORD }}"
               [ -n "${{ secrets.MONGO_APP_PASSWORD }}" ]  && echo "MONGO_APP_PASSWORD=${{ secrets.MONGO_APP_PASSWORD }}"
+              [ -n "${{ secrets.POSTGRES_USER }}" ]       && echo "POSTGRES_USER=${{ secrets.POSTGRES_USER }}"
+              [ -n "${{ secrets.POSTGRES_USER }}" ]       || echo "POSTGRES_USER=jacm_lang"
+              [ -n "${{ secrets.POSTGRES_DB }}" ]         && echo "POSTGRES_DB=${{ secrets.POSTGRES_DB }}"
+              [ -n "${{ secrets.POSTGRES_DB }}" ]         || echo "POSTGRES_DB=jacm_languages"
+              [ -n "${{ secrets.POSTGRES_PASSWORD }}" ]   && echo "POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}"
               [ -n "${{ secrets.SPACES_ACCESS_KEY }}" ]   && echo "SPACES_ACCESS_KEY=${{ secrets.SPACES_ACCESS_KEY }}"
               [ -n "${{ secrets.SPACES_SECRET_KEY }}" ]   && echo "SPACES_SECRET_KEY=${{ secrets.SPACES_SECRET_KEY }}"
               [ -n "${{ secrets.SPACES_BUCKET }}" ]       && echo "SPACES_BUCKET=${{ secrets.SPACES_BUCKET }}"
