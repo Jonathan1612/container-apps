@@ -121,6 +121,12 @@ on:
         required: false
       POSTGRES_DB:
         required: false
+      DB_USER:
+        required: false
+      DB_PASSWORD:
+        required: false
+      DB_NAME:
+        required: false
 
 jobs:
   build-and-push:
@@ -334,6 +340,11 @@ jobs:
               [ -n "${{ secrets.POSTGRES_DB }}" ]         && echo "POSTGRES_DB=${{ secrets.POSTGRES_DB }}"
               [ -n "${{ secrets.POSTGRES_DB }}" ]         || echo "POSTGRES_DB=jacm_languages"
               [ -n "${{ secrets.POSTGRES_PASSWORD }}" ]   && echo "POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }}"
+              [ -n "${{ secrets.DB_USER }}" ]             && echo "DB_USER=${{ secrets.DB_USER }}"
+              [ -n "${{ secrets.DB_USER }}" ]             || echo "DB_USER=officios"
+              [ -n "${{ secrets.DB_NAME }}" ]             && echo "DB_NAME=${{ secrets.DB_NAME }}"
+              [ -n "${{ secrets.DB_NAME }}" ]             || echo "DB_NAME=officios"
+              [ -n "${{ secrets.DB_PASSWORD }}" ]         && echo "DB_PASSWORD=${{ secrets.DB_PASSWORD }}"
               [ -n "${{ secrets.SPACES_ACCESS_KEY }}" ]   && echo "SPACES_ACCESS_KEY=${{ secrets.SPACES_ACCESS_KEY }}"
               [ -n "${{ secrets.SPACES_SECRET_KEY }}" ]   && echo "SPACES_SECRET_KEY=${{ secrets.SPACES_SECRET_KEY }}"
               [ -n "${{ secrets.SPACES_BUCKET }}" ]       && echo "SPACES_BUCKET=${{ secrets.SPACES_BUCKET }}"
