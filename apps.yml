@@ -25,7 +25,7 @@
 apps:
   - name: plantillas-app
     repo: git@github.com:Jonathan1612/plantillas-app.git
-    branch: dev
+    branch: main
     enabled: true
     # URLs: 
     #   Frontend: https://plantillas.jacm.com.mx
